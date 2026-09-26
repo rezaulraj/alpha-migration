@@ -24,7 +24,8 @@ if (typeof window !== "undefined") {
 const DIAGONAL_BOTTOM_CLASS =
   "[clip-path:polygon(0_0,100%_0,100%_82%,0_100%)] sm:[clip-path:polygon(0_0,100%_0,100%_85%,0_100%)] lg:[clip-path:polygon(0_0,100%_0,100%_88%,0_100%)]";
 
-const CONTACT_EMAIL = "contact@alphamigrations.eu";
+// const CONTACT_EMAIL = "contact@alphamigrations.eu";
+const CONTACT_EMAIL = "alpha@alphamigrations.eu";
 
 const LOCATIONS = [
   {

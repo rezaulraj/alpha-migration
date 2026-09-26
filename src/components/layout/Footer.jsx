@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   FaFacebookF,
   FaInstagram,
-  FaLinkedinIn,
+  // FaLinkedinIn,
   FaPinterestP,
   FaXTwitter,
   FaYoutube,
@@ -21,32 +21,32 @@ const FOOTER_NAV_ITEMS = [
 const SOCIAL_LINKS = [
   {
     label: "Instagram",
-    href: "https://www.instagram.com/ljudiahire/",
+    href: "https://www.instagram.com/alphamigrations/",
     icon: <FaInstagram className="text-lg" />,
   },
   {
     label: "YouTube",
-    href: "https://www.youtube.com/@LjudiaHire",
+    href: "https://www.youtube.com/@AlphaMIgrations",
     icon: <FaYoutube className="text-lg" />,
   },
   {
     label: "X",
-    href: "https://x.com/LjudiaHire",
+    href: "https://x.com/AlphaMigrations",
     icon: <FaXTwitter className="text-lg" />,
   },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/ljudia-hire/",
-    icon: <FaLinkedinIn className="text-lg" />,
-  },
+  // {
+  //   label: "LinkedIn",
+  //   href: "https://www.linkedin.com/company/ljudia-hire/",
+  //   icon: <FaLinkedinIn className="text-lg" />,
+  // },
   {
     label: "Pinterest",
-    href: "https://www.pinterest.com/ljudiahire/",
+    href: "https://uk.pinterest.com/alphamigration/",
     icon: <FaPinterestP className="text-lg" />,
   },
   {
     label: "Facebook",
-    href: "https://www.facebook.com/LjudiaHire",
+    href: "https://www.facebook.com/AlphaMigratiion/",
     icon: <FaFacebookF className="text-lg" />,
   },
 ];
@@ -138,10 +138,10 @@ export default function Footer() {
                   Email
                 </p>
                 <a
-                  href="mailto:hello@alphamigration.com"
+                  href="mailto:alpha@alphamigrations.eu"
                   className="mt-1 inline-block text-xs text-white/70 transition-colors hover:text-(--navbar-accent)"
                 >
-                  hello@alphamigration.com
+                  alpha@alphamigrations.eu
                 </a>
               </div>
             </div>
