@@ -33,8 +33,13 @@ const LOCATIONS = [
     address: "Surrey Quays Road, London, England, SE16 2XU",
   },
   {
-    label: "Global Control Tower",
-    address: "4th Floor, Royal Plaza Mall, Al Sadd, Qatar",
+    label: "Bangladesh Office",
+    address: "Rabindra Sarani, Sector 7, Uttara, Dhaka-1230, Bangladesh",
+  },
+  {
+    label: "India Office",
+    address:
+      "Holding No # 1301, Gali No # 13, Govindpuri, Kalkaji, New Delhi, Delhi, Pin - 110019, India",
   },
 ];
 
@@ -413,7 +418,7 @@ export default function ContactUsPage() {
             Where to Find Us
           </h2>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {LOCATIONS.map((location, i) => (
               <article
                 key={location.label}

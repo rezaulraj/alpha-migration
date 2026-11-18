@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   FaFacebookF,
   FaInstagram,
-  // FaLinkedinIn,
+  FaLinkedinIn,
   FaPinterestP,
   FaXTwitter,
   FaYoutube,
@@ -34,11 +34,11 @@ const SOCIAL_LINKS = [
     href: "https://x.com/AlphaMigrations",
     icon: <FaXTwitter className="text-lg" />,
   },
-  // {
-  //   label: "LinkedIn",
-  //   href: "https://www.linkedin.com/company/ljudia-hire/",
-  //   icon: <FaLinkedinIn className="text-lg" />,
-  // },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/alpha-migrations/home/",
+    icon: <FaLinkedinIn className="text-lg" />,
+  },
   {
     label: "Pinterest",
     href: "https://uk.pinterest.com/alphamigration/",
@@ -57,8 +57,13 @@ const LOCATIONS = [
     address: "Surrey Quays Road, London, England, SE16 2XU",
   },
   {
-    name: "Global Control Tower",
-    address: "4th Floor, Royal Plaza Mall, Al Sadd, Qatar",
+    name: "Bangladesh Office",
+    address: "Rabindra Sarani, Sector 7, Uttara, Dhaka-1230, Bangladesh",
+  },
+  {
+    name: "India Office",
+    address:
+      "Holding No # 1301, Gali No # 13, Govindpuri, Kalkaji, New Delhi, Delhi, Pin - 110019, India",
   },
 ];
 
