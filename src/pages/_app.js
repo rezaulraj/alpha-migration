@@ -19,6 +19,7 @@ export default function App({ Component, pageProps }) {
     "/industries-locations",
     "/people-careers",
     "/leadership-institute",
+    "/our-group",
     "/contact-us",
   ]);
   const needsTopOffset = !noTopOffsetRoutes.has(router.pathname);

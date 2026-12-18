@@ -12,6 +12,7 @@ const NAV_ITEMS = [
     label: "The Leadership Institute",
     href: "/leadership-institute",
   },
+  { label: "Our Group", href: "/our-group" },
 ];
 
 export default function Navbar() {
