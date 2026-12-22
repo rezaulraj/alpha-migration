@@ -230,32 +230,6 @@ function GroupOfficeSection() {
   );
 }
 
-function HireSection() {
-  const sectionRef = useRef(null);
-  useSectionMotion(sectionRef, revealOnScroll);
-
-  return (
-    <section ref={sectionRef} className="bg-(--navbar-accent)">
-      <div className="mx-auto flex max-w-full flex-col gap-8 px-6 py-14 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-16 lg:py-16">
-        <div className="max-w-2xl text-(--navbar-surface)">
-          <h2 className="reveal text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-            Looking to hire through Abu Muaadh?
-          </h2>
-          <p className="reveal mt-3 text-base leading-7 sm:text-lg">
-            Reach the Abu Muaadh team directly, or route your vacancy through
-            Alpha Migrations.
-          </p>
-        </div>
-        <div className="reveal flex shrink-0 flex-col gap-4 sm:flex-row">
-          <RoundedTwoCornerButton href="/contact-us" className="px-7 py-4">
-            Submit a Vacancy
-          </RoundedTwoCornerButton>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function OurGroupPage() {
   return (
     <>
@@ -266,7 +240,6 @@ export default function OurGroupPage() {
       />
       <HeroSection />
       <GroupOfficeSection />
-      <HireSection />
     </>
   );
 }
