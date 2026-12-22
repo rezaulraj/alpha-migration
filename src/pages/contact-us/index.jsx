@@ -1,4 +1,3 @@
-import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -16,6 +15,7 @@ import {
 
 import ConnectionCanvas from "@/components/ui/ConnectionCanvas";
 import ClosingNoteSection from "@/components/sections/ClosingNoteSection";
+import Seo from "@/components/seo/Seo";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -286,13 +286,11 @@ export default function ContactUsPage() {
 
   return (
     <>
-      <Head>
-        <title>Contact Us | Alpha Migrations</title>
-        <meta
-          name="description"
-          content="Start a conversation with Alpha Migrations about hiring support, people programs, and partnership opportunities."
-        />
-      </Head>
+      <Seo
+        title="Contact Us | Hire Workers or Find Jobs Abroad | Alpha Migrations"
+        description="Contact Alpha Migrations about hiring international workers, finding a job abroad or partnerships. Offices in London, Dhaka and New Delhi."
+        path="/contact-us/"
+      />
 
       {/* 8.1 Hero */}
       <div className="bg-white">

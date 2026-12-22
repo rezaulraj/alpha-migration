@@ -1,4 +1,3 @@
-import Head from "next/head";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -6,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import GroupRoutesGlobe from "@/components/illustrations/GroupRoutesGlobe";
 import GroupOfficeScene from "@/components/illustrations/GroupOfficeScene";
 import RoundedTwoCornerButton from "@/components/ui/RoundedTwoCornerButton";
+import Seo from "@/components/seo/Seo";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -259,13 +259,11 @@ function HireSection() {
 export default function OurGroupPage() {
   return (
     <>
-      <Head>
-        <title>Our Group | Alpha Migrations</title>
-        <meta
-          name="description"
-          content="Alpha Migrations is the parent company of Abu Muaadh (Private) Limited, a recruitment agency serving the Gulf, Europe and beyond."
-        />
-      </Head>
+      <Seo
+        title="Our Group: Abu Muaadh (Private) Limited | Alpha Migrations"
+        description="Alpha Migrations is the parent company of Abu Muaadh (Private) Limited, a licensed Sri Lankan recruitment agency (License No. 2629) serving the Gulf and Europe."
+        path="/our-group/"
+      />
       <HeroSection />
       <GroupOfficeSection />
       <HireSection />

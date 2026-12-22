@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import DualDivSection from "@/components/sections/DualDivSection";
 import RoundedTwoCornerButton from "@/components/ui/RoundedTwoCornerButton";
-import Head from "next/head";
+import Seo from "@/components/seo/Seo";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -81,7 +81,7 @@ function HeroSection() {
         <div ref={imageRef} className="absolute inset-0">
           <Image
             src="/images/who_we_are_spolight_thumbnail.avif"
-            alt="Who we are spotlight"
+            alt="Alpha Migrations recruitment team"
             fill
             priority
             sizes="100vw"
@@ -138,7 +138,7 @@ function ResponsibleRecruitmentSection() {
 
   const card = {
     src: "/images/creating-impact-spotlight-1.avif",
-    alt: "Sustainability and ESG spotlight",
+    alt: "Workers supported through fair, no-fee recruitment",
   };
 
   useReveal(sectionRef, ({ prefersReducedMotion }) => {
@@ -199,12 +199,12 @@ function ResponsibleRecruitmentSection() {
 
           <div className="relative z-10 flex h-full items-center justify-center p-6 text-center sm:p-8 lg:p-10">
             <div className="space-y-5 text-white">
-              <h1
+              <h2
                 ref={titleRef}
                 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl"
               >
                 RESPONSIBLE RECRUITMENT
-              </h1>
+              </h2>
               <h3 ref={subtitleRef} className="text-xl font-bold leading-tight">
                 Fair Process, From First Contact to Placement
               </h3>
@@ -239,19 +239,17 @@ function ResponsibleRecruitmentSection() {
 export default function WhoWeArePage() {
   return (
     <>
-      <Head>
-        <title>Who We Are | Alpha Migrations</title>
-        <meta
-          name="description"
-          content="Start a conversation with Alpha Migrations about hiring support, people programs, and partnership opportunities."
-        />
-      </Head>
+      <Seo
+        title="Who We Are | UK Recruitment Agency | Alpha Migrations"
+        description="Alpha Migrations is a UK-based international recruitment agency working directly with employers and candidates, with clear documentation and no fees for candidates."
+        path="/who-we-are/"
+      />
       <HeroSection />
 
       <DualDivSection
         id="recruitment-approach"
         image="/images/who_we_are_great_moments.webp"
-        imageAlt="A retail destination showcasing innovative spaces and experiences."
+        imageAlt="Alpha Migrations working directly with employers and candidates"
         smallTitle="WHO WE ARE"
         title="Recruitment Built on Direct Relationships"
         description={
@@ -298,7 +296,7 @@ export default function WhoWeArePage() {
       <DualDivSection
         id="our-journey"
         image="/images/office-images/office-3.jpg"
-        imageAlt="A retail destination showcasing innovative spaces and experiences."
+        imageAlt="Alpha Migrations team in a training session"
         smallTitle="OUR JOURNEY"
         title="Steady Growth, Built on Trust"
         description={

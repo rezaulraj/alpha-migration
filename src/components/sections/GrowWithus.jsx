@@ -15,7 +15,7 @@ if (typeof window !== "undefined") {
 const DIAGONAL_BOTTOM_CLASS =
   "[clip-path:polygon(0_0,100%_0,100%_82%,0_100%)] sm:[clip-path:polygon(0_0,100%_0,100%_85%,0_100%)] lg:[clip-path:polygon(0_0,100%_0,100%_88%,0_100%)]";
 
-export default function GrowWithus() {
+export default function GrowWithus({ headingLevel: Heading = "h2" }) {
   const sectionRef = useRef(null);
   const imageRef = useRef(null);
   const eyebrowRef = useRef(null);
@@ -107,12 +107,12 @@ export default function GrowWithus() {
                 THE LEADERSHIP INSTITUTE
               </p>
 
-              <h2
+              <Heading
                 ref={titleRef}
                 className="text-4xl font-semibold leading-tight text-balance sm:text-5xl"
               >
                 Grow With Purpose. Work With Confidence.
-              </h2>
+              </Heading>
 
               <p
                 ref={copyRef}

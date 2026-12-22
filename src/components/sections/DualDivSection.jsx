@@ -121,18 +121,18 @@ export default function DualDivSection({
         {/* Text column — no background, no card, sits directly on the
             section's own bg-white. */}
         <div className="w-full lg:w-1/2 lg:pr-10">
-          <h2
+          <p
             ref={eyebrowRef}
             className="text-sm font-semibold uppercase tracking-[0.22em] text-gray-500 sm:text-base"
           >
             {smallTitle}
-          </h2>
-          <h1
+          </p>
+          <h2
             ref={titleRef}
             className="mt-3 text-4xl font-bold leading-tight text-balance text-stone-950 sm:text-5xl lg:text-6xl xl:text-7xl"
           >
             {title}
-          </h1>
+          </h2>
           <p
             ref={copyRef}
             className="mt-5 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg"

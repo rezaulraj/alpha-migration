@@ -14,7 +14,7 @@ import DualDivSection from "@/components/sections/DualDivSection";
 import CurrentOpenCareers from "@/components/sections/CurrentOpenCareers";
 import RoundedTwoCornerButton from "@/components/ui/RoundedTwoCornerButton";
 import JourneyRouteSection from "@/components/sections/JourneyRouteSection";
-import Head from "next/head";
+import Seo from "@/components/seo/Seo";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -261,16 +261,11 @@ function CandidateSupportSection() {
 export default function PeopleCareersPage() {
   return (
     <>
-      <Head>
-        <title>
-          Careers Abroad | Jobs for Skilled & Semi-Skilled Workers | Alpha
-          Migrations
-        </title>
-        <meta
-          name="description"
-          content="Start a conversation with Alpha Migrations about hiring support, people programs, and partnership opportunities."
-        />
-      </Head>
+      <Seo
+        title="Jobs Abroad for Skilled Workers | Alpha Migrations"
+        description="Find work in Europe and the CIS. We place candidates from South Asia and the Gulf and handle documentation, visas, training and travel at no cost to you."
+        path="/people-careers/"
+      />
       <div className="bg-white">
         <section
           className={[
@@ -280,7 +275,7 @@ export default function PeopleCareersPage() {
         >
           <Image
             src="/images/heropeople.png"
-            alt="People and Careers at Majid Al Futtaim"
+            alt="Workers starting new careers abroad with Alpha Migrations"
             fill
             priority
             sizes="100vw"

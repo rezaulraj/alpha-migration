@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Seo from "@/components/seo/Seo";
 
 const TERMS_PARAGRAPHS = [
   "The information and materials contained in or referred to in the materials on, and accessed through, this web page (together, the 'Website') in relation to Alpha Migration and its funding programs and debt instruments is strictly provided for information purposes and as a matter of record only and may only be shared with persons entitled to access this website under applicable laws, regulations and directives in relevant jurisdictions.",
@@ -11,6 +12,12 @@ const TERMS_PARAGRAPHS = [
 
 export default function InvestorRelationsPage() {
   return (
+    <>
+      <Seo
+        title="Terms of Use | Alpha Migrations"
+        description="Terms of use for the Alpha Migrations website, including how information on this site may be used and the limits of our liability."
+        path="/investor-relations/"
+      />
     <section id="investor-relations-terms" className="bg-[#e8e8e8]">
       <div className="mx-auto max-w-full px-6 py-12 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
         <nav
@@ -57,5 +64,6 @@ export default function InvestorRelationsPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

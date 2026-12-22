@@ -14,7 +14,7 @@ import {
 import { HiArrowLongRight } from "react-icons/hi2";
 import Image from "next/image";
 import RoundedTwoCornerButton from "@/components/ui/RoundedTwoCornerButton";
-import Head from "next/head";
+import Seo from "@/components/seo/Seo";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -476,15 +476,11 @@ function ClosingCTA() {
 export default function IndustriesLocationsPage() {
   return (
     <>
-      <Head>
-        <title>
-          Industries We Serve & Countries We Cover | Alpha Migrations
-        </title>
-        <meta
-          name="description"
-          content="Start a conversation with Alpha Migrations about hiring support, people programs, and partnership opportunities."
-        />
-      </Head>
+      <Seo
+        title="Industries & Locations We Recruit For | Alpha Migrations"
+        description="Workers for construction, hospitality, manufacturing, logistics, transport and agriculture, sourced from South Asia and the Gulf for employers in Europe and the CIS."
+        path="/industries-locations/"
+      />
       <HeroSection />
       <SectorsSection />
       <ReachSection />

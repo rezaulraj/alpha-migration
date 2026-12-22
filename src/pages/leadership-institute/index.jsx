@@ -12,7 +12,7 @@ import GrowWithus from "@/components/sections/GrowWithus";
 import DualDivSection from "@/components/sections/DualDivSection";
 import RoundedTwoCornerButton from "@/components/ui/RoundedTwoCornerButton";
 import CandidateSupportHero from "@/components/sections/CandidateSupportHero";
-import Head from "next/head";
+import Seo from "@/components/seo/Seo";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -222,16 +222,12 @@ function ClosingCTA() {
 export default function LeadershipInstitutePage() {
   return (
     <>
-      <Head>
-        <title>
-          Pre-Deployment Training | The Leadership Institute | Alpha Migrations
-        </title>
-        <meta
-          name="description"
-          content="Start a conversation with Alpha Migrations about hiring support, people programs, and partnership opportunities."
-        />
-      </Head>
-      <GrowWithus />
+      <Seo
+        title="Pre-Departure Worker Training | Alpha Migrations"
+        description="The Leadership Institute prepares Alpha Migrations candidates before departure with orientation, role-specific skills and safety certification, and a final briefing."
+        path="/leadership-institute/"
+      />
+      <GrowWithus headingLevel="h1" />
 
       <DualDivSection
         id="mission-overview"

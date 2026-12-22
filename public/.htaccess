@@ -1,0 +1,48 @@
+# Serves the static export in /out. Each page is its own folder
+# (/who-we-are/index.html), so search engines get the real page, not the
+# homepage, at every address.
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # One address per page: no www. (The host already sends http to https.)
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://alphamigrations.eu%{REQUEST_URI} [L,R=301]
+
+  # Old .html addresses move to the folder address.
+  RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+  RewriteCond %1 !^(index|404)$
+  RewriteRule ^ /%1/ [L,R=301]
+
+  # Folder pages always end in a slash.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^ %{REQUEST_URI}/ [L,R=301]
+
+  # LiteSpeed specific optimizations
+  CacheLookup on
+  EnableCache on
+</IfModule>
+
+# Gzip compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+
+# Cache control
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access 1 month"
+  ExpiresByType application/javascript "access 1 month"
+  ExpiresByType image/svg+xml "access 1 year"
+  ExpiresByType image/jpeg "access 1 year"
+  ExpiresByType image/png "access 1 year"
+  ExpiresByType image/webp "access 1 year"
+  ExpiresByType image/avif "access 1 year"
+  ExpiresByType video/mp4 "access 1 year"
+</IfModule>
