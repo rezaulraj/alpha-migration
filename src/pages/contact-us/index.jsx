@@ -13,7 +13,6 @@ import {
   HiOutlineCheckCircle,
 } from "react-icons/hi2";
 
-import ConnectionCanvas from "@/components/ui/ConnectionCanvas";
 import ClosingNoteSection from "@/components/sections/ClosingNoteSection";
 import Seo from "@/components/seo/Seo";
 
@@ -22,7 +21,7 @@ if (typeof window !== "undefined") {
 }
 
 const DIAGONAL_BOTTOM_CLASS =
-  "[clip-path:polygon(0_0,100%_0,100%_82%,0_100%)] sm:[clip-path:polygon(0_0,100%_0,100%_85%,0_100%)] lg:[clip-path:polygon(0_0,100%_0,100%_88%,0_100%)]";
+  "[clip-path:polygon(0_0,100%_0,100%_94%,0_100%)] lg:[clip-path:polygon(0_0,100%_0,100%_88%,0_100%)]";
 
 // const CONTACT_EMAIL = "contact@alphamigrations.eu";
 const CONTACT_EMAIL = "alpha@alphamigrations.eu";
@@ -297,7 +296,7 @@ export default function ContactUsPage() {
         <section
           ref={heroRef}
           className={[
-            "relative isolate min-h-[42rem] overflow-hidden bg-stone-950",
+            "relative isolate min-h-[42rem] overflow-hidden bg-[#31261d]",
             DIAGONAL_BOTTOM_CLASS,
           ].join(" ")}
         >
@@ -309,17 +308,10 @@ export default function ContactUsPage() {
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-black/45" />
-          <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(17,24,39,0.92)_0%,rgba(17,24,39,0.78)_42%,rgba(17,24,39,0.36)_100%)]" />
-          <ConnectionCanvas
-            dotCount={44}
-            maxLinkDistance={150}
-            dotColor="216, 180, 122"
-            lineColor="216, 180, 122"
-            className="opacity-50"
-          />
+          {/* Same brown as the Our Group hero, see-through so the photo shows */}
+          <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(29,22,17,0.94)_0%,rgba(49,38,29,0.82)_50%,rgba(74,53,36,0.55)_100%)]" />
 
-          <div className="relative z-10 mx-auto grid min-h-[42rem] max-w-full gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_24rem] lg:px-16 lg:py-24">
+          <div className="relative z-10 mx-auto grid min-h-[42rem] max-w-full gap-10 px-6 pt-32 pb-24 sm:px-10 lg:grid-cols-[minmax(0,1.15fr)_24rem] lg:px-16 lg:pt-36 lg:pb-32">
             <div className="flex items-end">
               <div className="max-w-4xl text-white">
                 <p
@@ -368,7 +360,7 @@ export default function ContactUsPage() {
 
               <Link
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--navbar-surface)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--pinkLight)]"
+                className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-(--pinkLight) px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-(--pinkDark)"
               >
                 {CONTACT_EMAIL}
               </Link>
@@ -511,7 +503,7 @@ export default function ContactUsPage() {
       </section>
 
       {/* 8.5 Send a Brief + 8.6 What Happens Next */}
-      <section ref={formSectionRef} className="bg-white">
+      <section ref={formSectionRef} className="overflow-x-clip bg-white">
         <div className="mx-auto max-w-full px-6 py-12 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
           <div className="grid gap-8 xl:grid-cols-[minmax(0,1.1fr)_24rem]">
             <div
