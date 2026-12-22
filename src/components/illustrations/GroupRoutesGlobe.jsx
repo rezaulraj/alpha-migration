@@ -1,4 +1,4 @@
-// Dotted globe with routes running from the UK head office to the group's markets.
+// Dotted globe with routes running from Sri Lanka to the group's markets.
 // Every point is projected from real coordinates, so the geography holds up.
 const SIZE = 600;
 const RADIUS = 245;
@@ -69,12 +69,13 @@ function buildLandPath() {
 }
 
 const LAND_PATH = buildLandPath();
-const ORIGIN = project(-1, 52);
+const ORIGIN = project(80.8, 7.6);
 
 const DESTINATIONS = [
-  { label: "Europe", at: project(24, 46), dx: 0, dy: 28, anchor: "middle", lift: 30 },
-  { label: "Gulf", at: project(50, 24.5), dx: 0, dy: 30, anchor: "middle", lift: 90 },
-  { label: "Worldwide", at: project(112, 34), dx: 0, dy: 30, anchor: "middle", lift: 130 },
+  { label: "Gulf", at: project(50, 24.5), dx: -14, dy: 24, anchor: "end", lift: 60 },
+  { label: "Europe", at: project(24, 46), dx: 0, dy: -16, anchor: "middle", lift: 120 },
+  { label: "United Kingdom", at: project(-1, 52), dx: 12, dy: -18, anchor: "end", lift: 190 },
+  { label: "Worldwide", at: project(112, 34), dx: 4, dy: -18, anchor: "middle", lift: -50 },
 ].map((item) => {
   const midX = (ORIGIN.x + item.at.x) / 2;
   const midY = (ORIGIN.y + item.at.y) / 2 - item.lift;
@@ -89,7 +90,7 @@ export default function GroupRoutesGlobe({ className = "" }) {
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       role="img"
-      aria-label="Globe showing routes from the United Kingdom to Europe, the Gulf and worldwide"
+      aria-label="Globe showing routes from Sri Lanka to the Gulf, Europe, the United Kingdom and worldwide"
       className={className}
     >
       <defs>
@@ -160,10 +161,17 @@ export default function GroupRoutesGlobe({ className = "" }) {
       ))}
 
       <circle className="globe-ring" cx={ORIGIN.x} cy={ORIGIN.y} r="12" fill="none" stroke="#fcd34d" strokeWidth="2" />
-      <circle cx={ORIGIN.x} cy={ORIGIN.y} r="9" fill="#fbbf24" stroke="#31261d" strokeWidth="2" />
+      {/* The island itself, enlarged so it reads as the point of origin */}
+      <path
+        transform={`translate(${ORIGIN.x} ${ORIGIN.y})`}
+        d="M-3-15C3-13 10-3 10 5 10 13 4 17-1 16-8 15-9 7-8 0-7-6-7-12-3-15Z"
+        fill="#fbbf24"
+        stroke="#31261d"
+        strokeWidth="2"
+      />
       <text
         x={ORIGIN.x}
-        y={ORIGIN.y - 26}
+        y={ORIGIN.y + 42}
         textAnchor="middle"
         fill="#fcd34d"
         stroke="#31261d"
@@ -172,7 +180,7 @@ export default function GroupRoutesGlobe({ className = "" }) {
         fontSize="21"
         fontWeight="700"
       >
-        United Kingdom
+        Sri Lanka
       </text>
     </svg>
   );

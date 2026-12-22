@@ -11,9 +11,12 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const GROUP_TEAM_HREF = `mailto:alpha@alphamigrations.eu?subject=${encodeURIComponent(
-  "Abu Muaadh Enquiry",
-)}`;
+const AGENCY_FACTS = [
+  { label: "Company Name", value: "Abu Muaadh (Private) Limited" },
+  { label: "License No.", value: "2629" },
+  { label: "Country", value: "Sri Lanka" },
+  { label: "Recruits For", value: "Gulf · Europe · Worldwide" },
+];
 
 const DIAGONAL_BOTTOM_CLASS =
   "[clip-path:polygon(0_0,100%_0,100%_94%,0_100%)] lg:[clip-path:polygon(0_0,100%_0,100%_88%,0_100%)]";
@@ -105,7 +108,7 @@ function HeroSection() {
             </h1>
             <p className="reveal mt-7 max-w-2xl text-base leading-7 text-stone-100 sm:text-lg sm:leading-8">
               Alpha Migrations is the parent company of Abu Muaadh (Private)
-              Limited, a licensed recruitment agency
+              Limited, a licensed recruitment agency based in Sri Lanka,
               extending our reach across the Gulf, Europe, and beyond.
             </p>
             <div className="reveal mt-9">
@@ -196,12 +199,30 @@ function GroupOfficeSection() {
                 Alpha Migrations Group
               </dd>
             </div>
-            <div>
-              <dt className="text-sm text-stone-500">Recruits for</dt>
-              <dd className="mt-1 text-lg font-bold text-stone-950">
-                Gulf · Europe · Worldwide
-              </dd>
-            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-full px-6 pb-16 sm:px-10 sm:pb-20 lg:px-16 lg:pb-24">
+        <div className="reveal relative overflow-hidden rounded-tr-[3rem] rounded-bl-[3rem] bg-(--navbar-surface) px-6 py-9 text-white sm:px-10 lg:px-12">
+          <div
+            aria-hidden="true"
+            className="absolute -top-24 -right-16 h-64 w-64 rounded-full border-[28px] border-(--navbar-accent)/10"
+          />
+          <p className="relative text-sm font-semibold uppercase tracking-[0.28em] text-(--navbar-accent)">
+            Licensed Agency
+          </p>
+          <dl className="relative mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {AGENCY_FACTS.map((fact) => (
+              <div key={fact.label} className="border-t border-white/15 pt-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
+                  {fact.label}
+                </dt>
+                <dd className="mt-2 text-xl font-bold leading-snug">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
           </dl>
         </div>
       </div>
@@ -229,12 +250,6 @@ function HireSection() {
           <RoundedTwoCornerButton href="/contact-us" className="px-7 py-4">
             Submit a Vacancy
           </RoundedTwoCornerButton>
-          <a
-            href={GROUP_TEAM_HREF}
-            className="inline-flex items-center justify-center rounded-tr-4xl rounded-bl-4xl border-2 border-(--navbar-surface) px-7 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-(--navbar-surface) transition-colors hover:bg-(--navbar-surface) hover:text-white"
-          >
-            Contact Abu Muaadh
-          </a>
         </div>
       </div>
     </section>
