@@ -39,7 +39,10 @@ export default function SmoothScrollProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    const onRouteChange = () => window.scrollTo(0, 0);
+    // Links with a #section handle their own scrolling.
+    const onRouteChange = (url) => {
+      if (!url.includes("#")) window.scrollTo(0, 0);
+    };
     router.events.on("routeChangeComplete", onRouteChange);
     return () => router.events.off("routeChangeComplete", onRouteChange);
   }, [router.events]);

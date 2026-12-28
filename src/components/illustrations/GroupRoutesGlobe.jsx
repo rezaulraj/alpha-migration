@@ -74,6 +74,7 @@ const ORIGIN = project(-1, 52);
 const DESTINATIONS = [
   { label: "Europe", at: project(24, 46), dx: 0, dy: 28, anchor: "middle", lift: 30 },
   { label: "Gulf", at: project(50, 24.5), dx: -12, dy: 6, anchor: "end", lift: 80 },
+  { label: "Bangladesh", at: project(90.4, 23.8), dx: -12, dy: 6, anchor: "end", lift: 140 },
   { label: "Sri Lanka", at: project(80.8, 7.6), dx: 0, dy: 30, anchor: "middle", lift: 150 },
   { label: "Worldwide", at: project(112, 34), dx: 0, dy: 30, anchor: "middle", lift: 170 },
 ].map((item) => {
@@ -90,7 +91,7 @@ export default function GroupRoutesGlobe({ className = "" }) {
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       role="img"
-      aria-label="Globe showing routes from the United Kingdom to Europe, the Gulf, Sri Lanka and worldwide"
+      aria-label="Globe showing routes from the United Kingdom to Europe, the Gulf, Bangladesh, Sri Lanka and worldwide"
       className={className}
     >
       <defs>

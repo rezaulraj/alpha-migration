@@ -29,11 +29,18 @@ const ORGANIZATION_JSON_LD = {
         addressCountry: "GB",
       },
       areaServed: ["Europe", "CIS", "Gulf", "South Asia"],
-      subOrganization: {
-        "@type": "EmploymentAgency",
-        name: "Abu Muaadh (Private) Limited",
-        address: { "@type": "PostalAddress", addressCountry: "LK" },
-      },
+      subOrganization: [
+        {
+          "@type": "EmploymentAgency",
+          name: "Abu Muaadh (Private) Limited",
+          address: { "@type": "PostalAddress", addressCountry: "LK" },
+        },
+        {
+          "@type": "EmploymentAgency",
+          name: "M/S Israt Air International",
+          address: { "@type": "PostalAddress", addressCountry: "BD" },
+        },
+      ],
       sameAs: SOCIAL_PROFILES,
     },
     {
