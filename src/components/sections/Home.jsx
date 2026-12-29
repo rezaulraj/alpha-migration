@@ -13,24 +13,24 @@ import gsap from "gsap";
 // while the next one fades in over it.
 const SLIDES = [
   {
+    src: "/images/new/hero1.jpeg",
+    alt: "A diverse group of migrant workers in construction, healthcare, hospitality and maintenance uniforms",
+    position: "50% 20%",
+    drift: -2,
+  },
+  {
     src: "/images/new/hero3.jpg",
     alt: "Two construction workers in hard hats shaking hands on site",
     position: "50% 35%",
     // Phones show a narrow slice: centre it on the handshake.
     mobilePosition: "38% 60%",
-    drift: -3,
+    drift: 3,
   },
   {
     src: "/images/new/hero2.webp",
     alt: "Workers with their luggage at the airport, ready to start jobs abroad",
     position: "50% 30%",
-    drift: 3,
-  },
-  {
-    src: "/images/new/hero1.jpeg",
-    alt: "A diverse group of migrant workers in construction, healthcare, hospitality and maintenance uniforms",
-    position: "50% 20%",
-    drift: -2,
+    drift: -3,
   },
 ];
 const SLIDE_SECONDS = 7;
