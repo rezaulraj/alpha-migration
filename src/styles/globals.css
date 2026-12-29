@@ -63,3 +63,5 @@ body {
   color: var(--foreground);
   font-family: var(--font-arimo), Arial, Helvetica, sans-serif;
 }
+
+/* Home hero photo timer: fills once per slide */

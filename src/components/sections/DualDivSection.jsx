@@ -30,6 +30,7 @@ export default function DualDivSection({
   buttonName,
   buttonHref,
   imageOnRight = false,
+  imageClassName = "object-center object-fill",
 }) {
   const sectionRef = useRef(null);
   const frameRef = useRef(null);
@@ -113,7 +114,7 @@ export default function DualDivSection({
               alt={imageAlt ?? smallTitle}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-center object-fill"
+              className={imageClassName}
             />
           </div>
         </div>

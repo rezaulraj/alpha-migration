@@ -1,28 +1,13 @@
 // Group companies: each is a tab on /our-group/ and a link in the "Our Group" menu.
 export const GROUP_COMPANIES = [
   {
-    id: "sri-lanka",
-    country: "Sri Lanka",
-    name: "Abu Muaadh (Private) Limited",
-    paragraphs: [
-      "Abu Muaadh recruits skilled and semi-skilled workers for employers across the Gulf, Europe, and other markets worldwide — operating under the same standards of compliance, candidate care, and service quality as Alpha Migrations.",
-      "Candidates sourced through Abu Muaadh benefit from Alpha Migrations’ established employer network across Europe and the Gulf.",
-    ],
-    facts: [
-      { label: "Company Name", value: "Abu Muaadh (Private) Limited" },
-      { label: "License No.", value: "2629" },
-      { label: "Country", value: "Sri Lanka" },
-      { label: "Recruits For", value: "Gulf · Europe · Worldwide" },
-    ],
-    scene: {},
-  },
-  {
     id: "bangladesh",
     country: "Bangladesh",
     name: "M/S Israt Air International",
     paragraphs: [
-      "Israt Air International recruits skilled and semi-skilled workers for employers across the Gulf, Europe, and other markets worldwide — operating under the same standards of compliance, candidate care, and service quality as Alpha Migrations.",
-      "Candidates sourced through Israt Air International benefit from Alpha Migrations’ established employer network across Europe and the Gulf.",
+      "M/S Israt Air International is engaged in international manpower recruitment, helping individuals access suitable overseas employment opportunities while assisting businesses in meeting their workforce requirements. The company sources skilled and semi-skilled candidates for a diverse range of industries, serving employers across the Gulf, Europe, and other international markets.",
+      "With a strong emphasis on understanding employer expectations and candidate capabilities, Israt Air International aims to make the recruitment process efficient, transparent, and reliable. From identifying suitable applicants to coordinating recruitment arrangements, the company is committed to responsible recruitment practices, regulatory compliance, and professional candidate support at every stage.",
+      "As a subsidiary of Alpha Migrations, M/S Israt Air International operates with the support of its parent company’s established international employer network, recruitment expertise, and industry experience. This relationship strengthens its ability to access wider employment markets, develop new employer relationships, and connect qualified candidates with reputable organisations seeking dependable manpower solutions across Europe and the Gulf.",
     ],
     facts: [
       { label: "Company Name", value: "M/S Israt Air International" },
@@ -37,6 +22,22 @@ export const GROUP_COMPANIES = [
       label:
         "Illustration of the Israt Air International office, with palm trees, a river boat and an auto-rickshaw",
     },
+  },
+  {
+    id: "sri-lanka",
+    country: "Sri Lanka",
+    name: "Abu Muaadh (Private) Limited",
+    paragraphs: [
+      "Abu Muaadh (Private) Limited is dedicated to facilitating international employment by bringing skilled and semi-skilled professionals together with reputable employers across Arab countries, Europe, and other overseas markets. The company focuses on responsible manpower sourcing, ethical recruitment practices, and providing candidates with the guidance and support they need throughout the overseas employment process.",
+      "As part of the Alpha Migrations group, Abu Muaadh benefits from the group’s international recruitment experience, established employer relationships, and extensive industry network. This foundation enables the company to explore diverse employment sectors, respond to evolving workforce demands, and create meaningful opportunities for candidates seeking to build their careers abroad.",
+    ],
+    facts: [
+      { label: "Company Name", value: "Abu Muaadh (Private) Limited" },
+      { label: "License No.", value: "2629" },
+      { label: "Country", value: "Sri Lanka" },
+      { label: "Recruits For", value: "Gulf · Europe · Worldwide" },
+    ],
+    scene: {},
   },
 ];
 

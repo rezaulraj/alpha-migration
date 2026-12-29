@@ -80,12 +80,23 @@ function HeroSection() {
       >
         <div ref={imageRef} className="absolute inset-0">
           <Image
-            src="/images/who_we_are_spolight_thumbnail.avif"
-            alt="Alpha Migrations recruitment team"
+            src="/images/homepage_investor_relations.avif"
+            alt="Alpha Migrations team meeting with employer partners around a table"
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="object-cover object-[center_15%] lg:hidden"
+          />
+          {/* Wide version for larger screens: the photo sits sharp on the
+              right, extended with a blurred copy behind the text. */}
+          <Image
+            src="/images/new/who-we-are-hero-wide.avif"
+            alt=""
+            aria-hidden="true"
+            fill
+            priority
+            sizes="100vw"
+            className="hidden object-cover object-[right_top] lg:block"
           />
         </div>
         <div className="absolute inset-0 bg-black/35" />
@@ -137,8 +148,8 @@ function ResponsibleRecruitmentSection() {
   const ctaRef = useRef(null);
 
   const card = {
-    src: "/images/creating-impact-spotlight-1.avif",
-    alt: "Workers supported through fair, no-fee recruitment",
+    src: "/images/new/fair-contract-handshake.avif",
+    alt: "A handshake over a signed employment contract on a clipboard",
   };
 
   useReveal(sectionRef, ({ prefersReducedMotion }) => {
@@ -248,8 +259,9 @@ export default function WhoWeArePage() {
 
       <DualDivSection
         id="recruitment-approach"
-        image="/images/who_we_are_great_moments.webp"
-        imageAlt="Alpha Migrations working directly with employers and candidates"
+        image="/images/new/contract-handshake.avif"
+        imageAlt="A recruiter shaking hands with a candidate across a desk after signing the contract"
+        imageClassName="object-cover object-[55%_center]"
         smallTitle="WHO WE ARE"
         title="Recruitment Built on Direct Relationships"
         description={
@@ -295,8 +307,9 @@ export default function WhoWeArePage() {
 
       <DualDivSection
         id="our-journey"
-        image="/images/office-images/office-3.jpg"
-        imageAlt="Alpha Migrations team in a training session"
+        image="/images/new/growth-journey.avif"
+        imageAlt="Illustration of a team climbing steps that rise into a growth arrow"
+        imageClassName="object-cover object-center"
         smallTitle="OUR JOURNEY"
         title="Steady Growth, Built on Trust"
         description={

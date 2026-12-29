@@ -200,13 +200,13 @@ function CompanyPanel({ company, active }) {
       aria-labelledby={`${company.id}-tab`}
       hidden={!active}
     >
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:items-stretch">
         <div
           ref={sceneRef}
-          className="office-scene overflow-hidden rounded-tr-[5rem] rounded-bl-[5rem]"
+          className="office-scene overflow-hidden rounded-tr-[5rem] rounded-bl-[5rem] xl:h-full"
         >
           <GroupOfficeScene
-            className="block h-auto w-full"
+            className="block h-auto w-full xl:h-full"
             {...company.scene}
           />
         </div>

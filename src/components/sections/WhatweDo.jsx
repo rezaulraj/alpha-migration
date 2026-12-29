@@ -14,8 +14,9 @@ const SLIDE_ADVANCE_DELAY = 6000;
 const SLIDES = [
   {
     id: "vision",
-    image: "/images/office-images/office-1.jpg",
-    imageAlt: "Team members discussing work around a meeting table.",
+    image: "/images/new/card1.avif",
+    imageAlt: "A recruiter interviewing a candidate across a desk.",
+    imageRatio: "762 / 580",
     eyebrow: "International Recruitment",
     title: "Sourcing Talent Across Borders",
     description:
@@ -26,8 +27,10 @@ const SLIDES = [
   },
   {
     id: "talent",
-    image: "/images/office-images/office-2.jpg",
-    imageAlt: "Colleagues working together in a bright office.",
+    image: "/images/new/card2.webp",
+    imageAlt:
+      "Workers on a construction site, in a warehouse, at a factory machine, and in hotel housekeeping.",
+    imageRatio: "16 / 9",
     eyebrow: "Skilled & Semi-Skilled Workforce",
     title: "The Right Worker for the Right Role",
     description:
@@ -38,8 +41,10 @@ const SLIDES = [
   },
   {
     id: "future",
-    image: "/images/office-images/office-3.jpg",
-    imageAlt: "Modern office desks arranged in an open workspace.",
+    image: "/images/new/card3.webp",
+    imageAlt:
+      "Visa applications, passports, and work permits being reviewed, signed, and stamped.",
+    imageRatio: "16 / 9",
     eyebrow: "Documentation & Visa Support",
     title: "We Handle the Paperwork",
     description:
@@ -50,8 +55,10 @@ const SLIDES = [
   },
   {
     id: "spaces",
-    image: "/images/office-images/office-4.jpg",
-    imageAlt: "A polished office interior with a welcoming collaborative feel.",
+    image: "/images/new/card4.webp",
+    imageAlt:
+      "Candidates in a classroom safety training session with helmets, vests, and harnesses.",
+    imageRatio: "16 / 9",
     eyebrow: "Pre-Deployment Training & Support",
     title: "Ready Before They Arrive",
     description:
@@ -329,16 +336,45 @@ export default function WhatweDo() {
                     }}
                     className="absolute inset-0"
                   >
+                    {/* Blurred copy fills the panel so the framed photo never
+                        has to be cropped to the panel's shape. */}
                     <Image
                       src={slide.image}
-                      alt={slide.imageAlt}
+                      alt=""
+                      aria-hidden="true"
                       fill
-                      priority={index === 0}
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="scale-125 object-cover blur-2xl"
                     />
+                    <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(29,22,17,0.55)_0%,rgba(29,22,17,0.78)_100%)]" />
+
+                    <div className="absolute inset-0 flex items-center justify-center px-6 pt-6 pb-28 sm:px-10 sm:pt-10 lg:px-14 lg:py-24">
+                      <div className="relative w-full max-w-2xl">
+                        <span
+                          aria-hidden="true"
+                          className={[
+                            "absolute inset-0 rounded-2xl border-2 border-(--navbar-accent)/80",
+                            imageOnRight
+                              ? "translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4"
+                              : "-translate-x-3 translate-y-3 sm:-translate-x-4 sm:translate-y-4",
+                          ].join(" ")}
+                        />
+                        <div
+                          className="relative max-h-full w-full overflow-hidden rounded-2xl bg-stone-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] ring-1 ring-white/15"
+                          style={{ aspectRatio: slide.imageRatio }}
+                        >
+                          <Image
+                            src={slide.image}
+                            alt={slide.imageAlt}
+                            fill
+                            priority={index === 0}
+                            sizes="(max-width: 1024px) 90vw, 45vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.05)_0%,rgba(10,10,10,0.35)_100%)]" />
                 </div>
               </div>
             </article>

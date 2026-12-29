@@ -1,19 +1,40 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 
-const VIDEOS = [
+// Played one after another like footage: each photo slowly zooms and drifts
+// while the next one fades in over it.
+const SLIDES = [
   {
-    id: "laugh",
-    title: "Laugh Until It Hurts",
-    src: "/videos/Laugh-until-it-hurts.mp4",
+    src: "/images/new/hero3.jpg",
+    alt: "Two construction workers in hard hats shaking hands on site",
+    position: "50% 35%",
+    // Phones show a narrow slice: centre it on the handshake.
+    mobilePosition: "38% 60%",
+    drift: -3,
   },
   {
-    id: "soar",
-    title: "Soar To New Heights",
-    src: "/videos/Soar-to-new-heights.mp4",
+    src: "/images/new/hero2.webp",
+    alt: "Workers with their luggage at the airport, ready to start jobs abroad",
+    position: "50% 30%",
+    drift: 3,
+  },
+  {
+    src: "/images/new/hero1.jpeg",
+    alt: "A diverse group of migrant workers in construction, healthcare, hospitality and maintenance uniforms",
+    position: "50% 20%",
+    drift: -2,
   },
 ];
+const SLIDE_SECONDS = 7;
+const FADE_SECONDS = 1.6;
 
 // Bottom-right corner clipped off diagonally at ~1/4 of the box's size —
 // top-left, top-right, and bottom-left stay square; only bottom-right
@@ -22,34 +43,37 @@ const DIAGONAL_BOTTOM_CLASS =
   "[clip-path:polygon(0_0,100%_0,100%_82%,0_100%)] sm:[clip-path:polygon(0_0,100%_0,100%_85%,0_100%)] lg:[clip-path:polygon(0_0,100%_0,100%_88%,0_100%)]";
 
 export default function HomeSection() {
-  const [activeVideoId, setActiveVideoId] = useState(VIDEOS[0].id);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [cycle, setCycle] = useState(0);
 
   const rootRef = useRef(null);
   const headingRef = useRef(null);
   const copyRef = useRef(null);
   const ctaRef = useRef(null);
-  const videoRefs = useRef({});
-  const prevVideoId = useRef(VIDEOS[0].id);
+  const slideRefs = useRef([]);
+  const prevIndex = useRef(0);
 
-  const showNextVideo = () => {
-    setActiveVideoId((currentVideoId) => {
-      const currentVideoIndex = Math.max(
-        VIDEOS.findIndex((video) => video.id === currentVideoId),
-        0,
-      );
-      return VIDEOS[(currentVideoIndex + 1) % VIDEOS.length].id;
-    });
-  };
-
-  const ensurePlayback = (event) => {
-    const playPromise = event.currentTarget.play();
-    if (playPromise) playPromise.catch(() => {});
-  };
-
-  useEffect(() => {
-    const intervalId = window.setInterval(showNextVideo, 8000);
-    return () => window.clearInterval(intervalId);
+  const goTo = useCallback((index) => {
+    setActiveIndex(index);
+    // Restarts the timer and progress bar even when the same slide is chosen.
+    setCycle((n) => n + 1);
   }, []);
+
+  // Advance on a timer; hold while the tab is in the background. With
+  // reduced motion the first photo simply stays put.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+    const timer = window.setTimeout(() => {
+      if (document.hidden) {
+        setCycle((n) => n + 1);
+        return;
+      }
+      goTo((activeIndex + 1) % SLIDES.length);
+    }, SLIDE_SECONDS * 1000);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, cycle, goTo]);
 
   useLayoutEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -91,50 +115,70 @@ export default function HomeSection() {
     return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    const incoming = videoRefs.current[activeVideoId];
-    const outgoing = videoRefs.current[prevVideoId.current];
-
+  useLayoutEffect(() => {
+    const incoming = slideRefs.current[activeIndex];
+    const outgoing = slideRefs.current[prevIndex.current];
+    prevIndex.current = activeIndex;
     if (!incoming) return;
 
-    const ctx = gsap.context(() => {
-      if (prefersReducedMotion) {
-        gsap.set(incoming, { opacity: 1, scale: 1 });
-        if (outgoing && outgoing !== incoming)
-          gsap.set(outgoing, { opacity: 0 });
-        return;
-      }
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const slide = SLIDES[activeIndex];
+    const isChange = outgoing && outgoing !== incoming;
+    const hidden = slideRefs.current.filter(
+      (el) => el && el !== incoming && el !== outgoing,
+    );
 
-      gsap.killTweensOf([incoming, outgoing].filter(Boolean));
+    gsap.killTweensOf(incoming);
+    gsap.set(incoming, { zIndex: 2 });
+    gsap.set(
+      slideRefs.current.filter((el) => el && el !== incoming),
+      {
+        zIndex: 1,
+      },
+    );
+    gsap.killTweensOf(hidden);
+    gsap.set(hidden, { opacity: 0 });
 
-      gsap.fromTo(
-        incoming,
-        { opacity: 0, scale: 1.08 },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 8,
-          ease: "sine.out",
-        },
-      );
+    if (reduced) {
+      gsap.set(incoming, { opacity: 1, scale: 1, xPercent: 0 });
+      if (isChange) gsap.set(outgoing, { opacity: 0 });
+      return;
+    }
 
-      if (outgoing && outgoing !== incoming) {
-        gsap.to(outgoing, {
-          opacity: 0,
-          duration: 1.4,
-          ease: "power2.inOut",
-        });
-      }
-    }, rootRef);
+    // Slow push-in with a sideways drift, like a camera move. The outgoing
+    // photo keeps its own move going while it fades away underneath.
+    gsap.fromTo(
+      incoming,
+      { scale: 1.14, xPercent: slide.drift },
+      {
+        scale: 1.02,
+        xPercent: 0,
+        duration: SLIDE_SECONDS + FADE_SECONDS,
+        ease: "sine.out",
+      },
+    );
+    gsap.fromTo(
+      incoming,
+      { opacity: isChange ? 0 : 1 },
+      { opacity: 1, duration: FADE_SECONDS, ease: "power2.inOut" },
+    );
 
-    prevVideoId.current = activeVideoId;
+    if (isChange) {
+      gsap.to(outgoing, {
+        opacity: 0,
+        duration: FADE_SECONDS,
+        delay: FADE_SECONDS * 0.6,
+        ease: "power2.inOut",
+      });
+    }
+  }, [activeIndex, cycle]);
 
-    return () => ctx.revert();
-  }, [activeVideoId]);
+  useEffect(() => {
+    const slides = slideRefs.current;
+    return () => gsap.killTweensOf(slides);
+  }, []);
 
   return (
     <div className="bg-white">
@@ -146,35 +190,39 @@ export default function HomeSection() {
           DIAGONAL_BOTTOM_CLASS,
         ].join(" ")}
       >
-        {VIDEOS.map((video) => {
-          const isActive = video.id === activeVideoId;
-
-          return (
-            <video
-              key={video.id}
+        <div aria-hidden="true" className="absolute inset-0">
+          {SLIDES.map((slide, i) => (
+            <div
+              key={slide.src}
               ref={(el) => {
-                if (el) videoRefs.current[video.id] = el;
+                slideRefs.current[i] = el;
               }}
-              aria-hidden={!isActive}
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ opacity: isActive ? undefined : 0 }}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              onLoadedData={ensurePlayback}
+              className="absolute inset-0 will-change-transform"
+              style={{
+                opacity: i === 0 ? 1 : 0,
+                transform: i === 0 ? "scale(1.14)" : undefined,
+              }}
             >
-              <source src={video.src} type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          );
-        })}
+              <Image
+                src={slide.src}
+                alt=""
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                className="object-cover [object-position:var(--pos-sm)] sm:[object-position:var(--pos)]"
+                style={{
+                  "--pos": slide.position,
+                  "--pos-sm": slide.mobilePosition ?? slide.position,
+                }}
+              />
+            </div>
+          ))}
+        </div>
 
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.28),transparent_32%),linear-gradient(180deg,rgba(0,0,0,0.18)_0%,rgba(0,0,0,0.58)_100%)]" />
+        <div className="absolute inset-0 z-[3] bg-black/45" />
+        <div className="absolute inset-0 z-[3] bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.28),transparent_32%),linear-gradient(180deg,rgba(0,0,0,0.18)_0%,rgba(0,0,0,0.58)_100%)]" />
 
-        <div className="relative flex min-h-screen items-center justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+        <div className="relative z-[4] flex min-h-screen items-center justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
           <div className="mx-auto flex max-w-2xl flex-col items-center space-y-6 text-center text-white">
             <h1
               ref={headingRef}
@@ -213,6 +261,7 @@ export default function HomeSection() {
             </div>
           </div>
         </div>
+
       </section>
     </div>
   );

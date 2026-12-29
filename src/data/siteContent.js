@@ -1,6 +1,7 @@
 export const WHO_WE_ARE_CONTENT = {
   id: "who-we-are",
-  image: "/images/homepage_vision_driven.jpg",
+  image: "/images/new/hr.avif",
+  imageAlt: "Alpha Migrations recruiters reviewing candidate paperwork together",
   smallTitle: "WHO WE ARE",
   title: (
     <>
