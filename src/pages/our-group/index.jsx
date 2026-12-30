@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import Link from "next/link";
 import { useRouter } from "next/router";
-import { HiOutlineMapPin } from "react-icons/hi2";
+import { HiArrowRight, HiOutlineMapPin } from "react-icons/hi2";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -8,7 +9,7 @@ import GroupRoutesGlobe from "@/components/illustrations/GroupRoutesGlobe";
 import GroupOfficeScene from "@/components/illustrations/GroupOfficeScene";
 import RoundedTwoCornerButton from "@/components/ui/RoundedTwoCornerButton";
 import Seo from "@/components/seo/Seo";
-import { GROUP_COMPANIES } from "@/data/groupCompanies";
+import { GROUP_COMPANIES, groupCompanyHref } from "@/data/groupCompanies";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -133,184 +134,19 @@ function HeroSection() {
   );
 }
 
-function CompanyPanel({ company, active }) {
-  const panelRef = useRef(null);
-  const sceneRef = useRef(null);
-
-  // Intro plays each time the tab opens; the scene's loops run only while
-  // it is open and on screen.
-  useLayoutEffect(() => {
-    if (!active) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return undefined;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap
-        .timeline({
-          defaults: { ease: "power3.out" },
-          scrollTrigger: {
-            trigger: panelRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        })
-        .from(".reveal", { opacity: 0, y: 24, duration: 0.7, stagger: 0.08 })
-        .from(".office-scene", { opacity: 0, y: 32, duration: 0.8 }, 0)
-        .from(".scene-sun", { y: 130, duration: 1.6 }, 0.1)
-        .from(".scene-tuktuk", { x: -260, duration: 2 }, 0.3)
-        .from(".scene-light", { opacity: 0, duration: 0.3, stagger: 0.12 }, 1);
-
-      const ambient = gsap
-        .timeline({
-          paused: true,
-          defaults: { ease: "sine.inOut", repeat: -1, yoyo: true },
-        })
-        .to(
-          ".scene-palm",
-          { rotation: 2.5, svgOrigin: "0 0", duration: 3.2, stagger: 0.6 },
-          0,
-        )
-        .to(".scene-cloud", { x: 34, duration: 11, stagger: 2 }, 0)
-        .to(".scene-wave", { x: 14, duration: 2.8 }, 0)
-        .to(
-          ".scene-boat",
-          { y: -4, rotation: 2, svgOrigin: "0 0", duration: 2.2 },
-          0,
-        )
-        .to(".scene-plane", { y: -6, duration: 2.4 }, 0);
-
-      ScrollTrigger.create({
-        trigger: sceneRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        onToggle: ({ isActive }) =>
-          isActive ? ambient.play() : ambient.pause(),
-      });
-    }, panelRef);
-
-    return () => ctx.revert();
-  }, [active]);
-
-  return (
-    <div
-      ref={panelRef}
-      id={`${company.id}-panel`}
-      role="tabpanel"
-      aria-labelledby={`${company.id}-tab`}
-      hidden={!active}
-    >
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16 xl:items-stretch">
-        <div
-          ref={sceneRef}
-          className="office-scene overflow-hidden rounded-tr-[5rem] rounded-bl-[5rem] xl:h-full"
-        >
-          <GroupOfficeScene
-            className="block h-auto w-full xl:h-full"
-            {...company.scene}
-          />
-        </div>
-
-        <div className="max-w-2xl">
-          <p className="reveal text-sm font-semibold uppercase tracking-[0.28em] text-stone-500">
-            Our Group Company
-          </p>
-          <h3 className="reveal mt-3 text-balance text-3xl font-bold leading-tight tracking-tight text-stone-950 sm:text-4xl lg:text-5xl">
-            {company.name}
-          </h3>
-          {company.paragraphs.map((text, i) => (
-            <p
-              key={text}
-              className={`reveal ${i === 0 ? "mt-6" : "mt-4"} text-base leading-8 text-stone-700 sm:text-lg`}
-            >
-              {text}
-            </p>
-          ))}
-
-          <dl className="reveal mt-9 grid gap-6 border-t border-stone-300 pt-7 sm:grid-cols-2">
-            <div>
-              <dt className="text-sm text-stone-500">Part of</dt>
-              <dd className="mt-1 text-lg font-bold text-stone-950">
-                Alpha Migrations Group
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-
-      <div className="reveal relative mt-14 overflow-hidden rounded-tr-[3rem] rounded-bl-[3rem] bg-(--navbar-surface) px-6 py-9 text-white sm:px-10 lg:mt-20 lg:px-12">
-        <div
-          aria-hidden="true"
-          className="absolute -top-24 -right-16 h-64 w-64 rounded-full border-[28px] border-(--navbar-accent)/10"
-        />
-        <p className="relative text-sm font-semibold uppercase tracking-[0.28em] text-(--navbar-accent)">
-          Licensed Agency
-        </p>
-        <dl
-          className={[
-            "relative mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2",
-            company.facts.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3",
-          ].join(" ")}
-        >
-          {company.facts.map((fact) => (
-            <div key={fact.label} className="border-t border-white/15 pt-4">
-              <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
-                {fact.label}
-              </dt>
-              <dd className="mt-2 text-xl font-bold leading-snug">
-                {fact.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-  );
-}
-
 function GroupCompaniesSection() {
   const sectionRef = useRef(null);
   const router = useRouter();
-  const [activeId, setActiveId] = useState(GROUP_COMPANIES[0].id);
-  const activeIndex = GROUP_COMPANIES.findIndex((c) => c.id === activeId);
 
-  // /our-group/#bangladesh (from the menu) opens that tab and scrolls to it.
+  useSectionMotion(sectionRef, revealOnScroll);
+
+  // Old links such as /our-group/#bangladesh now go to the company's page.
   useEffect(() => {
-    const openFromUrl = (url) => {
-      const hash = url.split("#")[1];
-      if (!GROUP_COMPANIES.some((c) => c.id === hash)) return;
-      setActiveId(hash);
-      requestAnimationFrame(() =>
-        sectionRef.current?.scrollIntoView({ block: "start" }),
-      );
-    };
-
-    const frame = requestAnimationFrame(() =>
-      openFromUrl(window.location.href),
-    );
-    router.events.on("hashChangeComplete", openFromUrl);
-    return () => {
-      cancelAnimationFrame(frame);
-      router.events.off("hashChangeComplete", openFromUrl);
-    };
-  }, [router.events]);
-
-  const selectTab = (id) => {
-    setActiveId(id);
-    window.history.replaceState(null, "", `#${id}`);
-  };
-
-  // Arrow keys move between tabs, as screen-reader users expect.
-  const onTabKeyDown = (event) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
-    const next =
-      GROUP_COMPANIES[
-        (activeIndex + step + GROUP_COMPANIES.length) % GROUP_COMPANIES.length
-      ];
-    selectTab(next.id);
-    document.getElementById(`${next.id}-tab`)?.focus();
-  };
+    const id = window.location.hash.slice(1);
+    if (GROUP_COMPANIES.some((c) => c.id === id)) {
+      router.replace(groupCompanyHref(id));
+    }
+  }, [router]);
 
   return (
     <section
@@ -320,70 +156,72 @@ function GroupCompaniesSection() {
     >
       <div className="mx-auto max-w-full px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
         <div className="text-center">
-          <h2 className="text-balance text-4xl font-bold leading-tight tracking-tight text-stone-950 sm:text-5xl lg:text-6xl">
+          <h2 className="reveal text-balance text-4xl font-bold leading-tight tracking-tight text-stone-950 sm:text-5xl lg:text-6xl">
             Our Group Companies
           </h2>
           <span
             aria-hidden="true"
-            className="mx-auto mt-5 block h-1.5 w-16 rounded-tr-full rounded-bl-full bg-(--navbar-accent)"
+            className="reveal mx-auto mt-5 block h-1.5 w-16 rounded-tr-full rounded-bl-full bg-(--navbar-accent)"
           />
+          <p className="reveal mx-auto mt-6 max-w-2xl text-base leading-7 text-stone-600 sm:text-lg">
+            Two licensed recruitment agencies, one shared network of employers
+            across the Gulf, Europe and beyond.
+          </p>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Group companies"
-          onKeyDown={onTabKeyDown}
-          className="relative mx-auto mt-10 grid max-w-3xl grid-cols-2 rounded-tr-[2.5rem] rounded-bl-[2.5rem] bg-stone-100 p-1.5 sm:mt-12"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-tr-[2.2rem] rounded-bl-[2.2rem] bg-(--navbar-surface) shadow-[0_12px_30px_rgba(49,38,29,0.28)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-            style={{ transform: `translateX(${activeIndex * 100}%)` }}
-          />
+        <div className="mx-auto mt-12 grid max-w-7xl gap-8 sm:mt-16 lg:grid-cols-2 lg:gap-10">
           {GROUP_COMPANIES.map((company) => {
-            const isActive = company.id === activeId;
+            const license = company.facts.find(
+              (f) => f.label === "License No.",
+            )?.value;
             return (
-              <button
+              <Link
                 key={company.id}
-                id={`${company.id}-tab`}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-controls={`${company.id}-panel`}
-                tabIndex={isActive ? 0 : -1}
-                onClick={() => selectTab(company.id)}
-                className={[
-                  "relative z-10 flex flex-col items-center gap-1 px-3 py-4 text-center transition-colors duration-300 sm:px-6 sm:py-5",
-                  isActive
-                    ? "text-white"
-                    : "text-stone-600 hover:text-stone-950",
-                ].join(" ")}
+                href={groupCompanyHref(company.id)}
+                className="reveal group flex flex-col overflow-hidden rounded-tr-[4rem] rounded-bl-[4rem] bg-stone-100 shadow-[0_20px_50px_rgba(49,38,29,0.08)] transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_30px_70px_rgba(49,38,29,0.2)] motion-reduce:hover:translate-y-0"
               >
-                <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] sm:text-base">
-                  <HiOutlineMapPin
-                    aria-hidden="true"
-                    className={
-                      isActive ? "text-(--navbar-accent)" : "text-stone-400"
-                    }
+                <div className="overflow-hidden">
+                  <GroupOfficeScene
+                    className="block h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+                    {...company.scene}
                   />
-                  {company.country}
-                </span>
-                <span className="text-xs leading-snug opacity-80 sm:text-sm">
-                  {company.name}
-                </span>
-              </button>
+                </div>
+                <div className="flex flex-1 flex-col px-7 py-8 sm:px-10 sm:py-10">
+                  <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-stone-500">
+                    <HiOutlineMapPin
+                      aria-hidden="true"
+                      className="text-(--pinkLight)"
+                    />
+                    {company.country}
+                  </p>
+                  <h3 className="mt-3 text-balance text-2xl font-bold leading-tight text-stone-950 sm:text-3xl">
+                    {company.name}
+                  </h3>
+                  <p className="mt-4 text-base leading-7 text-stone-600">
+                    {company.tagline}
+                  </p>
+                  <div className="mt-auto pt-8" />
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-stone-300 pt-6">
+                    {license ? (
+                      <p className="text-sm text-stone-500">
+                        License No.{" "}
+                        <span className="font-bold text-stone-950">
+                          {license}
+                        </span>
+                      </p>
+                    ) : null}
+                    <span className="inline-flex items-center gap-2 rounded-tr-2xl rounded-bl-2xl bg-(--navbar-surface) px-5 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 group-hover:bg-(--pinkLight)">
+                      View Company
+                      <HiArrowRight
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                      />
+                    </span>
+                  </div>
+                </div>
+              </Link>
             );
           })}
-        </div>
-
-        <div className="mt-12 sm:mt-16">
-          {GROUP_COMPANIES.map((company) => (
-            <CompanyPanel
-              key={company.id}
-              company={company}
-              active={company.id === activeId}
-            />
-          ))}
         </div>
       </div>
     </section>

@@ -1,9 +1,14 @@
-// Group companies: each is a tab on /our-group/ and a link in the "Our Group" menu.
+// Group companies: each has its own page at /our-group/<id>/, a card on
+// /our-group/ and a link in the "Our Group" menu.
 export const GROUP_COMPANIES = [
   {
     id: "bangladesh",
     country: "Bangladesh",
     name: "M/S Israt Air International",
+    tagline:
+      "A licensed recruitment agency in Bangladesh, connecting skilled and semi-skilled candidates with trusted employers across the Gulf, Europe and beyond.",
+    seoDescription:
+      "M/S Israt Air International (RL-1471) is a licensed recruitment agency in Bangladesh and part of the Alpha Migrations group, recruiting for employers in the Gulf and Europe.",
     paragraphs: [
       "M/S Israt Air International is engaged in international manpower recruitment, helping individuals access suitable overseas employment opportunities while assisting businesses in meeting their workforce requirements. The company sources skilled and semi-skilled candidates for a diverse range of industries, serving employers across the Gulf, Europe, and other international markets.",
       "With a strong emphasis on understanding employer expectations and candidate capabilities, Israt Air International aims to make the recruitment process efficient, transparent, and reliable. From identifying suitable applicants to coordinating recruitment arrangements, the company is committed to responsible recruitment practices, regulatory compliance, and professional candidate support at every stage.",
@@ -27,6 +32,10 @@ export const GROUP_COMPANIES = [
     id: "sri-lanka",
     country: "Sri Lanka",
     name: "Abu Muaadh (Private) Limited",
+    tagline:
+      "A licensed recruitment agency in Sri Lanka, bringing skilled and semi-skilled professionals together with reputable employers across Arab countries and Europe.",
+    seoDescription:
+      "Abu Muaadh (Private) Limited (License No. 2629) is a licensed recruitment agency in Sri Lanka and part of the Alpha Migrations group, recruiting for the Gulf and Europe.",
     paragraphs: [
       "Abu Muaadh (Private) Limited is dedicated to facilitating international employment by bringing skilled and semi-skilled professionals together with reputable employers across Arab countries, Europe, and other overseas markets. The company focuses on responsible manpower sourcing, ethical recruitment practices, and providing candidates with the guidance and support they need throughout the overseas employment process.",
       "As part of the Alpha Migrations group, Abu Muaadh benefits from the group’s international recruitment experience, established employer relationships, and extensive industry network. This foundation enables the company to explore diverse employment sectors, respond to evolving workforce demands, and create meaningful opportunities for candidates seeking to build their careers abroad.",
@@ -42,5 +51,9 @@ export const GROUP_COMPANIES = [
 ];
 
 export function groupCompanyHref(id) {
-  return `/our-group/#${id}`;
+  return `/our-group/${id}/`;
+}
+
+export function findGroupCompany(id) {
+  return GROUP_COMPANIES.find((company) => company.id === id);
 }
